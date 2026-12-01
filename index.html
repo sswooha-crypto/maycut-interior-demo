@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>메이컷 아틀리에 | 하이엔드 아파트 리모델링 30초 예상 견적 · 쇼룸 데모</title>
+  <meta name="description" content="부산 해운대·수영구 하이엔드 아파트 리모델링 시네마 릴스 + 30초 실시간 평형별 예상 견적 모바일 전환 페이지 쇼룸 샘플." />
+  <meta property="og:title" content="34평 구축의 완전히 새로운 아침 | 메이컷 아틀리에 쇼룸" />
+  <meta property="og:description" content="평형·범위·마감재 3번 클릭으로 30초 예상 견적 확인 및 무료 실측 예약" />
+  <meta property="og:image" content="./assets/reel_poster.jpg" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --stone-dark: #141311;
+      --stone-card: #1E1C19;
+      --stone-soft: #292622;
+      --plaster: #F4F0E8;
+      --plaster-pure: #FAF8F3;
+      --bronze: #C9A468;
+      --bronze-bright: #E2C38E;
+      --olive: #2D3D34;
+      --text-light: #EFECE6;
+      --text-muted: #A9A296;
+      --text-dark: #1D1B18;
+      --text-body: #433E37;
+      --border-dark: rgba(201, 164, 104, 0.24);
+      --border-light: rgba(20, 19, 17, 0.10);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html {
+      scroll-behavior: smooth;
+      background: #0B0A09;
+      color: var(--text-light);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(201, 164, 104, 0.08), transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(45, 61, 52, 0.14), transparent 50%),
+        #0B0A09;
+    }
+    .shell {
+      width: 100%;
+      max-width: 480px;
+      background: var(--stone-dark);
+      min-height: 100vh;
+      position: relative;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+      padding-bottom: 92px;
+      overflow-x: hidden;
+    }
+    .serif { font-family: 'Noto Serif KR', Georgia, serif; }
+
+    /* Sample Ribbon */
+    .sample-ribbon {
+      background: var(--olive);
+      color: #EFECE6;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-bottom: 1px solid rgba(226, 195, 142, 0.28);
+      word-break: keep-all;
+    }
+    .sample-ribbon strong { color: var(--bronze-bright); }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: rgba(20, 19, 17, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201, 164, 104, 0.18);
+    }
+    .brand { display: flex; flex-direction: column; gap: 1px; }
+    .brand-en { font-family: Georgia, serif; font-size: 10px; letter-spacing: 0.2em; color: var(--bronze-bright); font-weight: 700; }
+    .brand-kr { font-size: 14px; font-weight: 700; color: #FFFFFF; letter-spacing: -0.02em; }
+    .top-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(201, 164, 104, 0.16);
+      border: 1px solid rgba(201, 164, 104, 0.45);
+      color: var(--bronze-bright);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 28px 20px 30px;
+      background:
+        linear-gradient(180deg, rgba(20, 19, 17, 0.62) 0%, rgba(20, 19, 17, 0.80) 56%, #141311 100%),
+        url('./assets/living.jpg') center 35% / cover no-repeat;
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 11px; border-radius: 999px;
+      background: rgba(20, 19, 17, 0.68); border: 1px solid rgba(226, 195, 142, 0.42);
+      font-size: 11px; font-weight: 700; color: var(--bronze-bright); margin-bottom: 14px;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--bronze-bright); display: inline-block; }
+    .hero h1 { font-size: 27px; line-height: 1.32; font-weight: 800; letter-spacing: -0.03em; color: #FFFFFF; margin-bottom: 10px; word-break: keep-all; }
+    .hero h1 .hl { color: var(--bronze-bright); }
+    .hero-sub { font-size: 14.5px; line-height: 1.56; color: #DDD7CD; margin-bottom: 18px; word-break: keep-all; }
+
+    .proof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 18px; }
+    .proof-card {
+      background: rgba(30, 28, 25, 0.86); border: 1px solid rgba(201, 164, 104, 0.28);
+      border-radius: var(--radius-md); padding: 11px 12px; backdrop-filter: blur(6px);
+    }
+    .proof-kicker { font-size: 10.5px; font-weight: 700; color: var(--bronze-bright); margin-bottom: 3px; }
+    .proof-val { font-size: 13.5px; font-weight: 700; color: #FFFFFF; line-height: 1.32; }
+
+    .cta-stack { display: flex; flex-direction: column; gap: 9px; }
+    .btn-primary {
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 15px 18px; border-radius: 13px; border: none;
+      background: linear-gradient(135deg, #DDB97D 0%, #B88E4D 100%);
+      color: #141311; font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em;
+      text-decoration: none; cursor: pointer; box-shadow: 0 10px 24px rgba(201, 164, 104, 0.28);
+    }
+    .btn-secondary {
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 13px 16px; border-radius: 13px;
+      border: 1px solid rgba(239, 236, 230, 0.26); background: rgba(30, 28, 25, 0.72);
+      color: #F4F0E8; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer;
+    }
+
+    /* Section Commons */
+    .section { padding: 34px 20px; }
+    .section-plaster { background: var(--plaster); color: var(--text-dark); }
+    .section-label { font-family: Georgia, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; color: var(--bronze); text-transform: uppercase; margin-bottom: 6px; }
+    .section-plaster .section-label { color: #8B6933; }
+    .section-title { font-size: 22px; font-weight: 800; line-height: 1.34; letter-spacing: -0.03em; margin-bottom: 8px; word-break: keep-all; }
+    .section-desc { font-size: 14px; line-height: 1.58; color: var(--text-muted); margin-bottom: 20px; word-break: keep-all; }
+    .section-plaster .section-desc { color: var(--text-body); }
+
+    /* Embedded 19s Cinema Reel */
+    .reel-wrap {
+      background: var(--stone-card); border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg); padding: 14px;
+    }
+    .reel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .reel-badge { font-size: 11.5px; font-weight: 700; color: var(--bronze-bright); }
+    .reel-dur { font-size: 11px; color: var(--text-muted); }
+    .reel-stage {
+      position: relative; width: 100%; aspect-ratio: 9 / 12.2; max-height: 455px;
+      border-radius: 13px; overflow: hidden; background: #0B0A09;
+    }
+    .reel-stage video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .reel-play-overlay {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px;
+      background: rgba(20, 19, 17, 0.34); cursor: pointer; transition: opacity 0.2s ease;
+    }
+    .reel-play-overlay.hidden { opacity: 0; pointer-events: none; }
+    .play-circle {
+      width: 64px; height: 64px; border-radius: 50%; background: rgba(216, 180, 114, 0.95);
+      color: #141311; display: flex; align-items: center; justify-content: center;
+      font-size: 24px; padding-left: 4px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+    .play-cap {
+      font-size: 12.5px; font-weight: 700; color: #FFFFFF;
+      background: rgba(20, 19, 17, 0.78); padding: 6px 13px; border-radius: 999px;
+      border: 1px solid rgba(201, 164, 104, 0.42);
+    }
+
+    /* 30-SEC ESTIMATE CALCULATOR */
+    .calc-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      box-shadow: 0 12px 30px rgba(20, 19, 17, 0.08);
+    }
+    .calc-step { margin-bottom: 16px; }
+    .calc-label { font-size: 12.5px; font-weight: 800; color: var(--text-dark); margin-bottom: 8px; display: block; }
+    .opt-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .opt-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .opt-btn {
+      padding: 11px 6px; border-radius: 11px;
+      border: 1px solid rgba(20, 19, 17, 0.14); background: var(--plaster-pure);
+      color: var(--text-body); font-size: 13px; font-weight: 700; cursor: pointer; text-align: center;
+      transition: all 0.15s ease;
+    }
+    .opt-btn small { display: block; font-size: 10px; font-weight: 500; opacity: 0.72; margin-top: 2px; }
+    .opt-btn.active {
+      background: var(--stone-dark); color: var(--bronze-bright);
+      border-color: var(--stone-dark); box-shadow: 0 6px 16px rgba(20, 19, 17, 0.18);
+    }
+
+    .est-result {
+      background: var(--stone-dark);
+      color: #FFFFFF;
+      border-radius: 15px;
+      padding: 18px 16px;
+      margin-top: 18px;
+      border: 1px solid rgba(201, 164, 104, 0.38);
+    }
+    .est-kicker { font-size: 11px; font-weight: 700; color: var(--bronze-bright); letter-spacing: 0.04em; margin-bottom: 5px; }
+    .est-price { font-size: 26px; font-weight: 900; color: #FFFFFF; letter-spacing: -0.03em; margin-bottom: 6px; }
+    .est-meta { font-size: 12.5px; color: #CFC8BC; line-height: 1.5; margin-bottom: 12px; }
+    .est-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .est-tag {
+      font-size: 11px; font-weight: 700; color: var(--bronze-bright);
+      background: rgba(201, 164, 104, 0.14); border: 1px solid rgba(201, 164, 104, 0.30);
+      padding: 4px 9px; border-radius: 999px;
+    }
+
+    /* Space Gallery Switcher */
+    .gal-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .gal-tab {
+      padding: 11px 6px; border-radius: 11px; border: 1px solid rgba(201, 164, 104, 0.26);
+      background: var(--stone-card); color: #CFC8BC; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .gal-tab.active { background: var(--bronze-bright); color: #141311; border-color: var(--bronze-bright); font-weight: 800; }
+    .gal-card {
+      background: var(--stone-card); border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg); overflow: hidden;
+    }
+    .gal-img { width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; display: block; }
+    .gal-cap { padding: 15px 16px; }
+    .gal-cap h3 { font-size: 16.5px; font-weight: 800; color: #FFFFFF; margin-bottom: 5px; }
+    .gal-cap p { font-size: 13px; line-height: 1.55; color: #CFC8BC; word-break: keep-all; }
+
+    /* Quote */
+    .quote-box {
+      margin-top: 22px; border-radius: var(--radius-lg); padding: 26px 20px; text-align: center;
+      background: linear-gradient(180deg, rgba(20, 19, 17, 0.66), rgba(20, 19, 17, 0.88)), url('./assets/detail.jpg') center / cover no-repeat;
+      border: 1px solid rgba(201, 164, 104, 0.35);
+    }
+    .quote-text { font-size: 18px; line-height: 1.55; font-weight: 600; color: #FFFFFF; margin-bottom: 8px; }
+    .quote-sub { font-size: 11.5px; color: var(--bronze-bright); letter-spacing: 0.1em; }
+
+    /* Booking Form */
+    .form-card { background: var(--stone-card); border: 1px solid rgba(201, 164, 104, 0.36); border-radius: var(--radius-lg); padding: 22px 18px; }
+    .summary-pill {
+      background: rgba(201, 164, 104, 0.12); border: 1px solid rgba(201, 164, 104, 0.34);
+      border-radius: 11px; padding: 11px 13px; font-size: 12.5px; color: var(--bronze-bright);
+      line-height: 1.5; margin-bottom: 16px; font-weight: 700;
+    }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--bronze-bright); margin-bottom: 7px; }
+    .input {
+      width: 100%; padding: 13px 14px; border-radius: 11px;
+      border: 1px solid rgba(239, 236, 230, 0.22); background: rgba(20, 19, 17, 0.78);
+      color: #FFFFFF; font-size: 15px; font-family: inherit; outline: none;
+    }
+    .input::placeholder { color: #7F786E; }
+    .confirm-box { display: none; margin-top: 14px; background: rgba(45, 61, 52, 0.48); border: 1px solid rgba(226, 195, 142, 0.45); border-radius: 12px; padding: 15px; }
+    .confirm-box.show { display: block; }
+    .confirm-title { font-size: 15px; font-weight: 800; color: var(--bronze-bright); margin-bottom: 5px; }
+    .confirm-desc { font-size: 13px; line-height: 1.55; color: #EFECE6; }
+
+    /* Footer */
+    .footer { padding: 26px 20px 30px; background: #0E0D0C; border-top: 1px solid rgba(201, 164, 104, 0.16); font-size: 12.5px; color: var(--text-muted); line-height: 1.65; }
+    .footer-title { font-size: 14.5px; font-weight: 800; color: #FFFFFF; margin-bottom: 6px; }
+    .kmong-box {
+      margin-top: 16px; padding: 16px; border-radius: 13px;
+      background: linear-gradient(135deg, rgba(201, 164, 104, 0.16), rgba(45, 61, 52, 0.28));
+      border: 1px solid rgba(201, 164, 104, 0.45);
+    }
+    .kmong-box h3 { font-size: 14.5px; color: #FFFFFF; margin-bottom: 6px; }
+    .kmong-box p { font-size: 12.5px; color: #E2DDD4; margin-bottom: 12px; line-height: 1.52; }
+
+    /* Sticky Bottom Bar */
+    .sticky-bar {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px; z-index: 50;
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(14, 13, 12, 0.94); backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(201, 164, 104, 0.28);
+    }
+    .sticky-calc {
+      display: flex; align-items: center; justify-content: center;
+      padding: 13px 10px; border-radius: 11px; background: #23201C;
+      border: 1px solid rgba(201, 164, 104, 0.36); color: #FFFFFF; font-size: 13px; font-weight: 800; text-decoration: none;
+    }
+    .sticky-cta {
+      display: flex; align-items: center; justify-content: center;
+      padding: 13px 12px; border-radius: 11px;
+      background: linear-gradient(135deg, #DDB97D 0%, #B88E4D 100%);
+      color: #141311; font-size: 13.5px; font-weight: 800; text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="sample-ribbon">
+      <strong>MAYCUT SHOWROOM #03</strong> · 가상 인테리어 쇼룸 (실제 제작 시 대표님 상호·시공사진·견적 100% 교체)
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-en">MAYCUT ATELIER</span>
+        <span class="brand-kr">메이컷 아틀리에 · 주거 리모델링</span>
+      </div>
+      <a class="top-btn" href="#calculator">30초 견적</a>
+    </header>
+
+    <!-- 1. HERO -->
+    <section class="hero">
+      <div class="eyebrow"><span class="dot"></span> 부산 해운대 · 수영구 하이엔드 주거 리모델링</div>
+      <h1>34평 구축 아파트의<br /><span class="hl">완전히 새로운 아침</span></h1>
+      <p class="hero-sub">
+        천연 트래버틴·유럽 오크·3000K 간접조명으로 완성하는 하이엔드 주거 공간.<br />
+        우리 집 평형과 시공 범위만 누르면 30초 만에 투명한 예상 견적을 확인하실 수 있습니다.
+      </p>
+
+      <div class="proof-grid">
+        <div class="proof-card">
+          <div class="proof-kicker">건축 디테일</div>
+          <div class="proof-val">무몰딩 · 히든도어<br />3000K 간접조명</div>
+        </div>
+        <div class="proof-card">
+          <div class="proof-kicker">프리미엄 자재</div>
+          <div class="proof-val">천연 트래버틴<br />유럽산 광폭 오크</div>
+        </div>
+        <div class="proof-card">
+          <div class="proof-kicker">공정 투명성</div>
+          <div class="proof-val">전담 소장 상주 감리<br />주간 공정 리포트</div>
+        </div>
+        <div class="proof-card">
+          <div class="proof-kicker">책임 보증</div>
+          <div class="proof-val">항목별 정찰 견적<br />사후 A/S 보증제</div>
+        </div>
+      </div>
+
+      <div class="cta-stack">
+        <a class="btn-primary" href="#calculator">우리 집 30초 예상 견적 계산하기 →</a>
+        <a class="btn-secondary" href="#film">▶ 19초 하이엔드 리모델링 필름 보기</a>
+      </div>
+    </section>
+
+    <!-- 2. EMBEDDED SHOWROOM #03 CINEMA FILM -->
+    <section class="section" id="film">
+      <div class="section-label">SHOWROOM FILM · 19 SEC</div>
+      <h2 class="section-title">공간의 격을 높이다,<br />19초 시네마 필름</h2>
+      <p class="section-desc">
+        인스타그램 릴스 광고로 입주 예정 고객의 시선을 멈추고, 클릭 직후 바로 아래 30초 견적기로 연결되는 실전 퍼널 구조입니다.
+      </p>
+
+      <div class="reel-wrap">
+        <div class="reel-head">
+          <span class="reel-badge">● SHOWROOM #03 · MAYCUT ATELIER</span>
+          <span class="reel-dur">0:19 · 소리 켜고 재생</span>
+        </div>
+        <div class="reel-stage">
+          <video id="interiorReel" playsinline preload="metadata" poster="./assets/reel_poster.jpg" controls>
+            <source src="./assets/reel03_mobile.mp4" type="video/mp4" />
+          </video>
+          <div id="reelOverlay" class="reel-play-overlay" role="button" tabindex="0" aria-label="인테리어 필름 재생">
+            <div class="play-circle">▶</div>
+            <div class="play-cap">19초 시네마 필름 재생</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE 30-SECOND REMODELING ESTIMATE CALCULATOR -->
+    <section class="section section-plaster" id="calculator">
+      <div class="section-label">30-SEC ESTIMATE</div>
+      <h2 class="section-title">평형 · 범위 · 마감재만 선택하면<br />예상 견적이 바로 계산됩니다</h2>
+      <p class="section-desc">
+        상담 전 대략적인 예산을 투명하게 확인해 보세요. 선택하신 조건은 아래 무료 실측 예약에 자동 반영됩니다.
+      </p>
+
+      <div class="calc-box">
+        <div class="calc-step">
+          <span class="calc-label">1. 공급 평형 선택</span>
+          <div class="opt-grid-4" id="pyeongOpts">
+            <button type="button" class="opt-btn" data-val="24">24평</button>
+            <button type="button" class="opt-btn active" data-val="34">34평</button>
+            <button type="button" class="opt-btn" data-val="45">45평</button>
+            <button type="button" class="opt-btn" data-val="55">55평+</button>
+          </div>
+        </div>
+
+        <div class="calc-step">
+          <span class="calc-label">2. 시공 범위</span>
+          <div class="opt-grid-3" id="scopeOpts">
+            <button type="button" class="opt-btn" data-val="partial">부분 시공<small>주방·욕실·바닥</small></button>
+            <button type="button" class="opt-btn active" data-val="full">전체 올수리<small>샤시·전기 포함</small></button>
+            <button type="button" class="opt-btn" data-val="custom">구조변경<small>확장·풀 커스텀</small></button>
+          </div>
+        </div>
+
+        <div class="calc-step" style="margin-bottom:0;">
+          <span class="calc-label">3. 마감재 등급</span>
+          <div class="opt-grid-3" id="tierOpts">
+            <button type="button" class="opt-btn" data-val="essential">에센셜<small>실용 모던</small></button>
+            <button type="button" class="opt-btn active" data-val="premium">프리미엄<small>무몰딩·원목</small></button>
+            <button type="button" class="opt-btn" data-val="signature">시그니처<small>천연석·호텔급</small></button>
+          </div>
+        </div>
+
+        <div class="est-result">
+          <div class="est-kicker" id="estSpec">34평형 · 전체 올수리 · 프리미엄 기준</div>
+          <div class="est-price" id="estPrice">7,140만 ~ 8,500만 원</div>
+          <div class="est-meta" id="estMeta">예상 공사기간 <strong>4~5주</strong> · 실측 후 항목별 투명 정찰 견적서 제공</div>
+          <div class="est-tags" id="estTags">
+            <span class="est-tag">무몰딩 도장/필름</span>
+            <span class="est-tag">3000K 간접조명</span>
+            <span class="est-tag">유럽 광폭 마루</span>
+          </div>
+          <button type="button" class="btn-primary" id="toBookingBtn">이 조건으로 무료 방문 실측 예약 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SPACE GALLERY -->
+    <section class="section">
+      <div class="section-label">CURATED SPACES</div>
+      <h2 class="section-title">공간별 디테일 미리보기</h2>
+      <p class="section-desc">거실·주방·욕실 탭을 눌러 마감재 질감과 조명 설계를 확인해 보세요.</p>
+
+      <div class="gal-tabs">
+        <button type="button" class="gal-tab active" data-space="living">거실 · 오션뷰</button>
+        <button type="button" class="gal-tab" data-space="kitchen">모놀리식 주방</button>
+        <button type="button" class="gal-tab" data-space="bath">호텔식 욕실</button>
+      </div>
+
+      <div class="gal-card">
+        <img class="gal-img" id="galImg" src="./assets/living.jpg" alt="부산 하이엔드 거실 리모델링" />
+        <div class="gal-cap">
+          <h3 id="galTitle">오션뷰를 품은 무몰딩 거실</h3>
+          <p id="galDesc">우물천장 3000K 간접등과 유럽산 광폭 헤링본 오크, 천연 라임스톤 질감 벽면으로 구축 아파트의 답답함을 완전히 덜어냈습니다.</p>
+        </div>
+      </div>
+
+      <div class="quote-box">
+        <p class="quote-text serif">“공간의 격을 높이다.”</p>
+        <div class="quote-sub">MAYCUT ATELIER · SHOWROOM #03</div>
+      </div>
+    </section>
+
+    <!-- 5. ZERO-FRICTION SITE MEASUREMENT BOOKING -->
+    <section class="section" id="booking" style="padding-top: 0;">
+      <div class="section-label">FREE SITE VISIT</div>
+      <h2 class="section-title">30초 무료 방문 실측 · 도면 상담</h2>
+      <p class="section-desc">위에서 계산하신 예상 견적 조건이 자동으로 입력되었습니다. 아파트명과 연락처만 남기시면 됩니다.</p>
+
+      <div class="form-card">
+        <div class="summary-pill" id="bookingSummary">선택 조건: 34평형 · 전체 올수리 · 프리미엄 (예상 7,140만 ~ 8,500만 원)</div>
+
+        <form id="visitForm">
+          <div class="field">
+            <label for="aptName">1. 아파트 단지명 / 지역</label>
+            <input class="input" id="aptName" type="text" placeholder="예: 해운대 마린시티 / 남천 삼익비치 34평" required />
+          </div>
+          <div class="field">
+            <label for="moveDate">2. 입주(시공) 예정 시기</label>
+            <input class="input" id="moveDate" type="text" placeholder="예: 2027년 2월 입주 예정" />
+          </div>
+          <div class="field">
+            <label for="clientPhone">3. 연락처 (테스트용 임의 입력 가능)</label>
+            <input class="input" id="clientPhone" type="tel" inputmode="tel" placeholder="예: 010-0000-0000" required />
+          </div>
+          <button type="submit" class="btn-primary">무료 방문 실측 · 정밀 견적 신청 →</button>
+        </form>
+
+        <div class="confirm-box" id="confirmBox">
+          <div class="confirm-title">✓ 실제 고객 화면에서는 대표님께 이렇게 즉시 접수됩니다</div>
+          <p class="confirm-desc" id="confirmDesc"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FOOTER & MAYCUT B2B CTA -->
+    <footer class="footer">
+      <div class="footer-title">MAYCUT STUDIO · 인테리어·리모델링 전환 퍼널 쇼룸 #03</div>
+      <div>19초 시네마 릴스 CF + 30초 실시간 견적 계산기 + 무료 HTTPS 호스팅 (월 유지비 0원)</div>
+
+      <div class="kmong-box">
+        <h3>인테리어·리모델링 대표님, 이 세트 그대로 제작해 드립니다</h3>
+        <p>인스타 릴스 보고 들어온 입주 예정 고객이 30초 만에 평형·예산을 직접 뽑고 바로 실측 예약을 남깁니다. 시공 1건만 추가 계약되어도 제작비의 40배 이상 회수되는 구조입니다.</p>
+        <a class="btn-primary" href="https://kmong.com/gig/870245" target="_blank" rel="noopener">크몽에서 맞춤 제작 패키지 보기 →</a>
+      </div>
+    </footer>
+
+    <nav class="sticky-bar">
+      <a class="sticky-calc" href="#calculator">📐 30초 견적</a>
+      <a class="sticky-cta" href="https://kmong.com/gig/870245" target="_blank" rel="noopener">내 업체 맞춤 제작 →</a>
+    </nav>
+  </main>
+
+  <script>
+    (function () {
+      // 1. Cinema Reel Play Overlay
+      const video = document.getElementById('interiorReel');
+      const overlay = document.getElementById('reelOverlay');
+      if (video && overlay) {
+        const play = () => { overlay.classList.add('hidden'); video.play().catch(() => {}); };
+        overlay.addEventListener('click', play);
+        overlay.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
+        video.addEventListener('play', () => overlay.classList.add('hidden'));
+        video.addEventListener('ended', () => overlay.classList.remove('hidden'));
+      }
+
+      // 2. Real-time 30-Second Apartment Remodeling Estimate Calculator
+      const state = { pyeong: 34, scope: 'full', tier: 'premium' };
+      const scopeMult = { partial: 0.55, full: 1.0, custom: 1.24 };
+      const scopeName = { partial: '부분 시공', full: '전체 올수리', custom: '구조변경 + 풀 커스텀' };
+      const tierRange = {
+        essential: { min: 150, max: 185, name: '에센셜', weeks: '3~4주', tags: ['실크벽지·강마루', '시스템 조명', '모던 주방/욕실'] },
+        premium:   { min: 210, max: 250, name: '프리미엄', weeks: '4~5주', tags: ['무몰딩 도장/필름', '3000K 간접조명', '유럽 광폭 마루'] },
+        signature: { min: 280, max: 345, name: '시그니처', weeks: '6~8주', tags: ['천연 트래버틴', '히든도어·마이크로시멘트', '하이엔드 주방/수전'] }
+      };
+
+      const estSpec = document.getElementById('estSpec');
+      const estPrice = document.getElementById('estPrice');
+      const estMeta = document.getElementById('estMeta');
+      const estTags = document.getElementById('estTags');
+      const bookingSummary = document.getElementById('bookingSummary');
+
+      function fmtMan(n) {
+        return Math.round(n / 10) * 10;
+      }
+
+      function renderEstimate() {
+        const tr = tierRange[state.tier];
+        const m = scopeMult[state.scope];
+        const lo = fmtMan(state.pyeong * tr.min * m);
+        const hi = fmtMan(state.pyeong * tr.max * m);
+        const pyLabel = state.pyeong === 55 ? '55평형+' : `${state.pyeong}평형`;
+        const priceStr = `${lo.toLocaleString()}만 ~ ${hi.toLocaleString()}만 원`;
+
+        estSpec.textContent = `${pyLabel} · ${scopeName[state.scope]} · ${tr.name} 기준`;
+        estPrice.textContent = priceStr;
+        estMeta.innerHTML = `예상 공사기간 <strong>${state.scope === 'partial' ? '2~3주' : tr.weeks}</strong> · 실측 후 항목별 투명 정찰 견적서 제공`;
+        estTags.innerHTML = tr.tags.map((t) => `<span class="est-tag">${t}</span>`).join('');
+        bookingSummary.textContent = `선택 조건: ${pyLabel} · ${scopeName[state.scope]} · ${tr.name} (예상 ${priceStr})`;
+      }
+
+      function bindGroup(id, key, parseNum) {
+        const btns = document.querySelectorAll(`#${id} .opt-btn`);
+        btns.forEach((b) => {
+          b.addEventListener('click', () => {
+            state[key] = parseNum ? Number(b.dataset.val) : b.dataset.val;
+            btns.forEach((x) => x.classList.toggle('active', x === b));
+            renderEstimate();
+          });
+        });
+      }
+      bindGroup('pyeongOpts', 'pyeong', true);
+      bindGroup('scopeOpts', 'scope', false);
+      bindGroup('tierOpts', 'tier', false);
+      renderEstimate();
+
+      document.getElementById('toBookingBtn').addEventListener('click', () => {
+        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // 3. Space Gallery Switcher
+      const spaces = {
+        living: {
+          img: './assets/living.jpg',
+          title: '오션뷰를 품은 무몰딩 거실',
+          desc: '우물천장 3000K 간접등과 유럽산 광폭 헤링본 오크, 천연 라임스톤 질감 벽면으로 구축 아파트의 답답함을 완전히 덜어냈습니다.'
+        },
+        kitchen: {
+          img: './assets/kitchen.jpg',
+          title: '조각 같은 천연 라임스톤 아일랜드 주방',
+          desc: '손잡이 없는 무몰딩 우드 키큰장과 천연석 폭포수 아일랜드, 브러시드 샴페인 브론즈 수전으로 주방을 집의 중심으로 재설계했습니다.'
+        },
+        bath: {
+          img: './assets/bath.jpg',
+          title: '매일 머무는 5성급 호텔 스파 욕실',
+          desc: '줄눈 없는 마이크로시멘트와 대형 트래버틴 타일, 3000K 후면 간접 타원 거울과 스모크 유리 레인샤워로 휴식의 깊이를 더했습니다.'
+        }
+      };
+      const galTabs = document.querySelectorAll('.gal-tab');
+      const galImg = document.getElementById('galImg');
+      const galTitle = document.getElementById('galTitle');
+      const galDesc = document.getElementById('galDesc');
+      galTabs.forEach((t) => {
+        t.addEventListener('click', () => {
+          const d = spaces[t.dataset.space];
+          if (!d) return;
+          galTabs.forEach((x) => x.classList.toggle('active', x === t));
+          galImg.src = d.img;
+          galTitle.textContent = d.title;
+          galDesc.textContent = d.desc;
+        });
+      });
+
+      // 4. Demo Form Submit
+      document.getElementById('visitForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const apt = document.getElementById('aptName').value.trim();
+        const dt = document.getElementById('moveDate').value.trim() || '협의';
+        const ph = document.getElementById('clientPhone').value.trim();
+        if (!apt || !ph) return;
+        document.getElementById('confirmDesc').innerHTML =
+          `<strong>${apt}</strong> (${dt}) · 연락처 <strong>${ph}</strong><br />${bookingSummary.textContent}<br />실제 납품 시 대표님 문자·카카오톡·이메일로 즉시 알림이 발송됩니다.`;
+        document.getElementById('confirmBox').classList.add('show');
+      });
+    })();
+  </script>
+</body>
+</html>
