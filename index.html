@@ -416,7 +416,7 @@
         <div class="est-result">
           <div class="est-kicker" id="estSpec">34평형 · 전체 올수리 · 프리미엄 기준</div>
           <div class="est-price" id="estPrice">7,140만 ~ 8,500만 원</div>
-          <div class="est-meta" id="estMeta">예상 공사기간 <strong>4~5주</strong> · 실측 후 항목별 투명 정찰 견적서 제공</div>
+          <div class="est-meta" id="estMeta">예상 공사기간 <strong>4~5주</strong> · 참고용 시뮬레이션 (현장 실측 및 자재에 따라 확정)</div>
           <div class="est-tags" id="estTags">
             <span class="est-tag">무몰딩 도장/필름</span>
             <span class="est-tag">3000K 간접조명</span>
@@ -475,7 +475,8 @@
             <label for="clientPhone">3. 연락처 (테스트용 임의 입력 가능)</label>
             <input class="input" id="clientPhone" type="tel" inputmode="tel" placeholder="예: 010-0000-0000" required />
           </div>
-          <button type="submit" class="btn-primary">무료 방문 실측 · 정밀 견적 신청 →</button>
+          <button type="submit" class="btn-primary">방문 실측 · 정밀 견적 신청 체험 →</button>
+          <p style="margin-top:9px;font-size:11px;color:#8E96A4;text-align:center;">※ 체험용 포트폴리오 데모입니다. 입력하신 정보는 서버에 저장·수집되지 않습니다.</p>
         </form>
 
         <div class="confirm-box" id="confirmBox">
@@ -492,9 +493,10 @@
 
       <div class="kmong-box">
         <h3>인테리어·리모델링 대표님, 이 세트 그대로 제작해 드립니다</h3>
-        <p>인스타 릴스 보고 들어온 입주 예정 고객이 30초 만에 평형·예산을 직접 뽑고 바로 실측 예약을 남깁니다. 시공 1건만 추가 계약되어도 제작비의 40배 이상 회수되는 구조입니다.</p>
+        <p>인스타 릴스 보고 들어온 입주 예정 고객이 30초 만에 평형·예산을 직접 뽑고 바로 실측 예약을 남깁니다. 시공 1건만 추가 계약되어도 제작비 이상이 회수되는 전환 구조입니다.</p>
         <a class="btn-primary" href="https://kmong.com/gig/870245" target="_blank" rel="noopener">크몽에서 맞춤 제작 패키지 보기 →</a>
       </div>
+      <p style="margin-top:12px;font-size:11px;color:#7B828E;">※ 본 페이지는 메이컷 스튜디오의 포트폴리오 제작 예시(가상 쇼룸)이며 실제 시공 업체가 아닙니다. 견적 계산기는 참고용 시뮬레이션입니다.</p>
     </footer>
 
     <nav class="sticky-bar">
@@ -546,7 +548,7 @@
 
         estSpec.textContent = `${pyLabel} · ${scopeName[state.scope]} · ${tr.name} 기준`;
         estPrice.textContent = priceStr;
-        estMeta.innerHTML = `예상 공사기간 <strong>${state.scope === 'partial' ? '2~3주' : tr.weeks}</strong> · 실측 후 항목별 투명 정찰 견적서 제공`;
+        estMeta.innerHTML = `예상 공사기간 <strong>${state.scope === 'partial' ? '2~3주' : tr.weeks}</strong> · 참고용 시뮬레이션 (현장 실측 및 자재에 따라 확정)`;
         estTags.innerHTML = tr.tags.map((t) => `<span class="est-tag">${t}</span>`).join('');
         bookingSummary.textContent = `선택 조건: ${pyLabel} · ${scopeName[state.scope]} · ${tr.name} (예상 ${priceStr})`;
       }
